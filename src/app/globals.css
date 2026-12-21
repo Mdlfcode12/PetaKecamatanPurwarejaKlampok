@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface-backdrop: #e8ecf2;
+  --surface-card: #ffffff;
+  --surface-soft: #f6f7fb;
+  --surface-border: #eff1f6;
+  --text-primary: #111827;
+  --text-secondary: #64748b;
+  --text-muted: #8a94a6;
+  --accent-indigo: #4f3cc9;
+  --accent-indigo-dark: #3b28b5;
+  --accent-indigo-soft: #f3f1fc;
+  --accent-coral: #ff7a2f;
+  --accent-coral-soft: #fff1e8;
+}
+
+.dark {
+  --surface-backdrop: #070b14;
+  --surface-card: #0f172a;
+  --surface-soft: #162033;
+  --surface-border: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-indigo: #7c6cf6;
+  --accent-indigo-dark: #6351e2;
+  --accent-indigo-soft: rgba(99, 81, 226, 0.16);
+  --accent-coral: #ff853e;
+  --accent-coral-soft: rgba(255, 122, 47, 0.16);
+}
+
+@theme inline {
+  --color-indigo-brand: #4f3cc9;
+  --color-indigo-deep: #3b28b5;
+  --color-coral-brand: #ff7a2f;
+  --color-coral-soft: #fff1e8;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--surface-backdrop);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom thin scrollbars */
+.thin-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.65);
+}
+
+.dark .thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.5);
+}
+
+/* Pulse marker matching the indigo dot in the design reference */
+.pk-pulse-wrap {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pk-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(79, 60, 201, 0.24);
+  animation: pkPulse 2s ease-out infinite;
+}
+
+.dark .pk-pulse-ring {
+  background: rgba(124, 108, 246, 0.34);
+}
+
+.pk-pulse-mid {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: rgba(79, 60, 201, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark .pk-pulse-mid {
+  background: rgba(124, 108, 246, 0.42);
+}
+
+.pk-pulse-core {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #4f3cc9;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(79, 60, 201, 0.45);
+}
+
+.dark .pk-pulse-core {
+  background: #818cf8;
+  border-color: #0f172a;
+}
+
+@keyframes pkPulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+/* MapLibre attribution compact styling */
+.maplibregl-ctrl-attrib {
+  font-size: 9px !important;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(6px);
+  border-radius: 8px 0 0 0;
+  padding: 1px 6px !important;
+}
+
+.dark .maplibregl-ctrl-attrib {
+  background: rgba(15, 23, 42, 0.78) !important;
+  color: #94a3b8 !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #64748b !important;
+}
+
+.dark .maplibregl-ctrl-attrib a {
+  color: #94a3b8 !important;
+}

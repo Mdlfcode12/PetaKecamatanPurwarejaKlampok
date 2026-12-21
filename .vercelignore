@@ -1,0 +1,24 @@
+# Local ECC / AI tooling (keep local only)
+.agents
+.claude
+
+# Build & dependencies
+.next
+node_modules
+out
+.vercel
+tsconfig.tsbuildinfo
+
+# Local env & logs
+.env
+.env*.local
+*.log
+npm-debug.log*
+
+# Offline GIS migration helpers (for future PostGIS migration)
+scripts
+database
+
+# OS & editor files
+.DS_Store
+Thumbs.db
